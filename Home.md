@@ -34,6 +34,8 @@ from the same location. Both a LaTex file 'Summary author test.tex' and a pdf 'S
 
 # How to Use
 
+## Annotating documents
+
 The program takes as input pdf documents annotated in a certain way. Documents need to be single column layout. Annotations can probably be done with a number of pdf editors; however, so far, only [Xodo PDF reader](https://www.xodo.com/) has been tested.
 
 Every annotation is made up out of a number of parts:
@@ -73,5 +75,34 @@ Nested lists are possible.
 Discussion structures can include questions, objections and answers. Questions are declared by setting type to 'Q' or 'Qn'. Objections are declared by setting type to 'O' or 'On'. Answers are declared by setting type to 'A' or 'An'. In all cases, n is a natural number. '-' may be declared in the instructions.
 
 Every discussion structure is initiated by some parent objection, question or answer. Say the parent's type is 'X'. This parent annotation can then have child objections, questions or answers. This is done declaring '(X)' in the child annotations instructions. Child annotations need to be numbered consecutively. So, for instance, for the n-th answer, type needs to be set to 'An'. Every child objection, question or answer can in turn become a parent.
+
+## Running the program
+
+Navigate to the folder where the annotated pdf you wish to create a structured outline out of is located. Then do the following:
+
+### run.sh
+
+Simply run from command line without any arguments like so
+```
+. PATH_TO_FILE/run.sh
+```
+where PATH_TO_FILE is the path to run.sh on your machine. Instructions on what arguments to supply will be displayed.
+
+### main.py
+
+Run from command line
+```
+python PATH_TO_FILE/main.py [1] [2] [3] [4] [5] [6] [7]
+```
+with the following arguments: 
+[1] input file name;
+[2] page number of the first page to be extracted from as numbered in the input file;
+[3] output file name;
+[4] title of the input document;
+[5] author of the input document;
+[6] number of the first page to be extracted from;
+[7] number of the last page to be extracted from.
+
+
 
 
