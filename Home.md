@@ -42,7 +42,7 @@ Every annotation is made up out of a number of parts:
 
 In order for the program to work properly, the centre of the textbox containing the type, instructions and title of the annotation needs to be between the upper and lower boundary of the highlighted text.
 
-So far, there are four different types of annotation recognized: definitions, statements, lists and discussion structures made up of questions, objections and answers. Furthermore, there are a number of auxiliary annotation types. All annotation types are illustrated in [this test document](https://github.com/prehren/annotation-to-outline/blob/master/test/test.pdf).
+So far, there are four different types of annotation recognized: definitions, statements, lists and discussion structures made up of questions, objections and answers. Furthermore, there are a number of auxiliary annotation types. All annotation types are illustrated in [this test document](https://github.com/prehren/annotation-to-outline/blob/master/test/test.pdf). What the program does with them is illustrated in [this document](https://github.com/prehren/annotation-to-outline/blob/master/test/Summary%20author%20test%20comparison.tex) (LaTeX) and [this document](https://github.com/prehren/annotation-to-outline/blob/master/test/Summary%20author%20test%20comparison.pdf) (finished pdf).
 
 ## Auxiliary types
 
@@ -54,14 +54,24 @@ Definitions are declared by setting type to 'D'. They also need to have a title 
  
 ## Statements
 
-Statements are declared by setting type to 'S'.
+Statements are declared by setting type to 'S'. Title is optional for statements. 
+
+'-' may be declared in the instructions. This results in an arrow being set before the statement. 
 
 ## Lists
 
-Lists are declared by setting type to 'L'.
+Lists are made up of two parts: The list title and the list items.
+
+List titles are declared by setting type to 'L'. They are the only annotation objects which do not have any highlighted text. This means that they cannot be placed in such a way that they are the closest textbox to the upper boundary of a given section of highlighted text. Title is optional for list titles.
+
+List items are child annotations to a given parent list title annotation. They are declared in the following way: If the corresponding list title has title declared, for the n-th list item, set title to xn, where x is the first letter of list title. If list title has no title declared, for the n-th list item, set title to 'in'. In every other respect, list items function like statements. For the last list item in a given list, '.' needs to be declared in the instructions.
+
+Nested lists are possible.
 
 ## Discussion structures
 
-Discussion structures can include questions, objections and answers. Questions are declared by setting type to 'Q'. Objections are declared by setting type to 'O'. Answers are declared by setting type to 'A'.
+Discussion structures can include questions, objections and answers. Questions are declared by setting type to 'Q' or 'Qn'. Objections are declared by setting type to 'O' or 'On'. Answers are declared by setting type to 'A' or 'An'. In all cases, n is a natural number. '-' may be declared in the instructions.
+
+Every discussion structure is initiated by some parent objection, question or answer. Say the parent's type is 'X'. This parent annotation can then have child objections, questions or answers. This is done declaring '(X)' in the child annotations instructions. Child annotations need to be numbered consecutively. So, for instance, for the n-th answer, type needs to be set to 'An'. Every child objection, question or answer can in turn become a parent.
 
 
