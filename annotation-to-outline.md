@@ -33,3 +33,35 @@ A LaTex file 'Summary author test.tex' should appear in the test folder (for com
 from the same location. Both a LaTex file 'Summary author test.tex' and a pdf 'Summary author test.pdf' should appear there (for comparison, see the files 'Summary author test comparison.tex' and 'Summary author test comparison.pdf').
 
 # How to Use
+
+The program takes as input pdf documents annotated in a certain way. Documents need to be single column layout. Annotations can probably be done with a number of pdf editors; however, so far, only [Xodo PDF reader](https://www.xodo.com/) has been tested.
+
+Every annotation is made up out of a number of parts:
+
+![](https://github.com/prehren/annotation-to-outline/blob/master/images/annotation.jpg)
+
+In order for the program to work properly, the centre of the textbox containing the type, instructions and title of the annotation needs to be between the upper and lower boundary of the highlighted text.
+
+So far, there are four different types of annotation recognized: definitions, statements, lists and discussion structures made up of questions, objections and answers. Furthermore, there are a number of auxiliary annotation types. All annotation types are illustrated in [this test document](https://github.com/prehren/annotation-to-outline/blob/master/test/test.pdf).
+
+## Auxiliary types
+
+Auxiliary types only have an instructions declared. They may either be used to indicate that a highlighted section continues after a page break or that a highlighted section is continued on the same page after a break. Page breaks are indicated by setting instructions to '...'. Breaks on a page are indicated by setting instructions to ',,,'.
+
+## Definitions
+
+Definitions are declared by setting type to 'D'. They also need to have a title declared, which serves as the definiendum.
+ 
+## Statements
+
+Statements are declared by setting type to 'S'.
+
+## Lists
+
+Lists are declared by setting type to 'L'.
+
+## Discussion structures
+
+Discussion structures can include questions, objections and answers. Questions are declared by setting type to 'Q'. Objections are declared by setting type to 'O'. Answers are declared by setting type to 'A'.
+
+
