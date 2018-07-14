@@ -2,9 +2,9 @@
 
 annotation-to-outline is a  python program which takes pdf documents annotated in a certain way and automatically generates a structured outline of their contents which can then be typeset using LaTex. It is useful especially when working with academic texts. The program comes with a simple bash script to handle typesetting and shuffling files around.
 
-## Getting started
+# Getting started
 
-### Prerequisites
+## Prerequisites
 
 The program was written in Python 3.5. Backwards compatibility has not yet been tested. 
 It uses the following third party modules:
@@ -15,7 +15,7 @@ It uses the following third party modules:
 
 Furthermore, in the bash script, [pdflatex](https://gist.github.com/rain1024/98dd5e2c6c8c28f9ea9d) is used for typesetting.
 
-### Installing
+## Installing
 
 Simply download the project to a location convenient to you. If you want to use run.sh, make sure to make that file executable, by navigating to its location and running
 ```
@@ -32,4 +32,4 @@ A LaTex file 'Summary author test.tex' should appear in the test folder (for com
 ```
 from the same location. Both a LaTex file 'Summary author test.tex' and a pdf 'Summary author test.pdf' should appear there (for comparison, see the files 'Summary author test comparison.tex' and 'Summary author test comparison.pdf').
 
-## How to Use
+# How to Use
