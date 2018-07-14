@@ -46,21 +46,21 @@ In order for the program to work properly, the centre of the textbox containing 
 
 So far, there are four different types of annotation recognized: definitions, statements, lists and discussion structures made up of questions, objections and answers. Furthermore, there are a number of auxiliary annotation types. All annotation types are illustrated in [this test document](https://github.com/prehren/annotation-to-outline/blob/master/test/test.pdf). What the program does with them is illustrated in [this document](https://github.com/prehren/annotation-to-outline/blob/master/test/Summary%20author%20test%20comparison.tex) (LaTeX) and [this document](https://github.com/prehren/annotation-to-outline/blob/master/test/Summary%20author%20test%20comparison.pdf) (finished pdf).
 
-## Auxiliary types
+### Auxiliary types
 
 Auxiliary types only have an instructions declared. They may either be used to indicate that a highlighted section continues after a page break or that a highlighted section is continued on the same page after a break. Page breaks are indicated by setting instructions to '...'. Breaks on a page are indicated by setting instructions to ',,,'.
 
-## Definitions
+### Definitions
 
 Definitions are declared by setting type to 'D'. They also need to have a title declared, which serves as the definiendum.
  
-## Statements
+### Statements
 
 Statements are declared by setting type to 'S'. Title is optional for statements. 
 
 '-' may be declared in the instructions. This results in an arrow being set before the statement. 
 
-## Lists
+### Lists
 
 Lists are made up of two parts: The list title and the list items.
 
@@ -70,7 +70,7 @@ List items are child annotations to a given parent list title annotation. They a
 
 Nested lists are possible.
 
-## Discussion structures
+### Discussion structures
 
 Discussion structures can include questions, objections and answers. Questions are declared by setting type to 'Q' or 'Qn'. Objections are declared by setting type to 'O' or 'On'. Answers are declared by setting type to 'A' or 'An'. In all cases, n is a natural number. '-' may be declared in the instructions.
 
